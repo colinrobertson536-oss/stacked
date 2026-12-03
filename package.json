@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start": "node .output/server/index.mjs"
+    "start": "node .output/server/index.mjs",
+    "desktop:dev": "bun run build && electron .",
+    "desktop:build": "bun run build && electron-builder"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -85,6 +87,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",
@@ -108,5 +112,14 @@
     "bookshelf",
     "goodreads",
     "local-first"
+  ],
+  "main": "electron/main.cjs",
+  "homepage": "https://github.com/colinrobertson536-oss/stacked",
+  "author": {
+    "name": "colinrobertson536-oss"
+  },
+  "trustedDependencies": [
+    "electron",
+    "esbuild"
   ]
 }

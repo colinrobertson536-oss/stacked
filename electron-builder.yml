@@ -1,0 +1,25 @@
+appId: com.stacked.reader
+productName: Stacked
+directories:
+  output: release
+  buildResources: build
+# The whole local server (built by `bun run build`) travels untouched next to the app.
+extraResources:
+  - from: .output
+    to: output
+files:
+  - electron/**
+  - package.json
+asar: false
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+artifactName: Stacked-${version}-${os}-${arch}.${ext}
