@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 export const THEMES = [
   {
     key: "grimoire",
-    name: "Midnight Library",
+    name: "Midnight Bloom",
     blurb: "Pink starlight & dark magic",
     swatch: ["#1d0f20", "#ff5fa8", "#9b5ad9"],
     dark: true,

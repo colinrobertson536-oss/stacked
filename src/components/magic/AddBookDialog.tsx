@@ -17,6 +17,7 @@ import { BarcodeScanner } from "@/components/magic/BarcodeScanner";
 import { db } from "@/lib/db/client";
 import { searchOpenLibrary, olToInsert, type OLResult } from "@/lib/openlibrary";
 import { STATUSES, useInvalidate } from "@/lib/library";
+import { readClipboardText } from "@/lib/native";
 
 export function AddBookDialog({
   trigger,
@@ -158,8 +159,9 @@ export function AddBookDialog({
                 className="rounded-full"
                 onClick={async () => {
                   try {
-                    const t = await navigator.clipboard.readText();
+                    const t = await readClipboardText();
                     if (t) setQ(t.trim());
+                    else toast("Copy a book link first, then tap Paste link ✦");
                   } catch {
                     toast("Paste a book link into the search box ✦");
                   }

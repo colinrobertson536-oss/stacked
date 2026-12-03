@@ -5,6 +5,7 @@ import { Download, Trash2, Upload } from "lucide-react";
 import { PageHeader } from "@/components/magic/PageHeader";
 import { useLoveNote } from "@/components/magic/LoveNote";
 import { ThemePicker } from "@/components/magic/ThemePicker";
+import { ReminderCard } from "@/components/magic/ReminderCard";
 import { DuplicateFinder } from "@/components/magic/DuplicateFinder";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/profile")({
 });
 
 const NOTE_FIELDS: { key: keyof LoveNotes; label: string }[] = [
-  { key: "finish", label: "When she finishes a book" },
+  { key: "finish", label: "When you finish a book" },
   { key: "streak3", label: "3-day streak" },
   { key: "streak7", label: "7-day streak" },
   { key: "streak30", label: "30-day streak" },
@@ -91,9 +92,11 @@ function ProfilePage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Profile" subtitle="Stored privately on this computer" />
+      <PageHeader title="Profile" subtitle="Stored privately on this device" />
 
       <ThemePicker />
+
+      <ReminderCard />
 
       <section className="tarot space-y-3 p-4">
         <h2 className="font-display text-xs uppercase tracking-[0.25em] text-gold">
@@ -113,10 +116,10 @@ function ProfilePage() {
 
       <section className="tarot space-y-3 p-4">
         <h2 className="font-display text-xs uppercase tracking-[0.25em] text-gold">
-          Love notes 💌
+          Milestone messages 💌
         </h2>
         <p className="font-serif text-base italic text-muted-foreground">
-          These appear as a magical reveal at each milestone.
+          Shown as a little celebration at each milestone. Write your own.
         </p>
         {NOTE_FIELDS.map((f) => (
           <label key={f.key} className="block text-sm text-muted-foreground">
@@ -141,7 +144,7 @@ function ProfilePage() {
       </section>
 
       <Button onClick={save} className="bg-magic glow w-full rounded-full py-6 font-display">
-        Save enchantments
+        Save settings
       </Button>
 
       <section className="tarot space-y-2 p-4">
