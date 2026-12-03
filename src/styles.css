@@ -1,0 +1,663 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Fonts load via <link> in src/routes/__root.tsx head().
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --color-wood: var(--wood);
+  --color-star: var(--star);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+/* ---------- Themes: html[data-theme=...]; grimoire is the default ---------- */
+:root,
+[data-theme="grimoire"] {
+  color-scheme: dark;
+  --background: oklch(0.13 0.03 315);
+  --foreground: oklch(0.95 0.02 340);
+  --card: oklch(0.18 0.045 318);
+  --popover: oklch(0.17 0.045 318);
+  --primary: oklch(0.72 0.2 352);
+  --primary-foreground: oklch(0.15 0.04 320);
+  --secondary: oklch(0.25 0.06 312);
+  --secondary-foreground: oklch(0.93 0.03 340);
+  --muted: oklch(0.22 0.045 315);
+  --muted-foreground: oklch(0.72 0.05 330);
+  --accent: oklch(0.6 0.19 305);
+  --accent-foreground: oklch(0.97 0.01 330);
+  --border: oklch(0.42 0.09 330 / 45%);
+  --input: oklch(0.42 0.09 330 / 55%);
+  --gold: oklch(0.85 0.11 80);
+  --rose: oklch(0.82 0.11 355);
+  --wood: oklch(0.42 0.075 50);
+  --wood-dark: oklch(0.27 0.055 42);
+  --tarot-from: oklch(0.22 0.06 318);
+  --tarot-to: oklch(0.15 0.04 300);
+  --night-1: oklch(0.3 0.12 320 / 70%);
+  --night-2: oklch(0.25 0.12 290 / 50%);
+  --star: oklch(0.95 0.02 340);
+  --chart-1: #e9559f;
+  --chart-2: #a160dc;
+  --chart-3: #b88a2e;
+}
+[data-theme="rose-quartz"] {
+  color-scheme: light;
+  --background: oklch(0.965 0.018 350);
+  --foreground: oklch(0.27 0.06 335);
+  --card: oklch(0.99 0.008 350);
+  --popover: oklch(0.99 0.008 350);
+  --primary: oklch(0.6 0.2 355);
+  --primary-foreground: oklch(0.99 0.005 350);
+  --secondary: oklch(0.92 0.03 350);
+  --secondary-foreground: oklch(0.3 0.06 335);
+  --muted: oklch(0.93 0.025 350);
+  --muted-foreground: oklch(0.5 0.06 340);
+  --accent: oklch(0.62 0.15 310);
+  --accent-foreground: oklch(0.99 0.005 350);
+  --border: oklch(0.7 0.08 350 / 45%);
+  --input: oklch(0.7 0.08 350 / 55%);
+  --gold: oklch(0.58 0.12 65);
+  --rose: oklch(0.55 0.19 358);
+  --wood: oklch(0.82 0.05 55);
+  --wood-dark: oklch(0.7 0.06 50);
+  --tarot-from: oklch(0.995 0.006 350);
+  --tarot-to: oklch(0.95 0.025 345);
+  --night-1: oklch(0.88 0.07 350 / 70%);
+  --night-2: oklch(0.9 0.05 310 / 60%);
+  --star: oklch(0.7 0.14 355);
+  --chart-1: #d63d84;
+  --chart-2: #8a4fc4;
+  --chart-3: #a0761b;
+}
+[data-theme="forest"] {
+  color-scheme: dark;
+  --background: oklch(0.15 0.03 165);
+  --foreground: oklch(0.95 0.02 130);
+  --card: oklch(0.2 0.04 160);
+  --popover: oklch(0.19 0.04 160);
+  --primary: oklch(0.76 0.14 150);
+  --primary-foreground: oklch(0.16 0.04 160);
+  --secondary: oklch(0.26 0.05 155);
+  --secondary-foreground: oklch(0.93 0.03 130);
+  --muted: oklch(0.23 0.04 160);
+  --muted-foreground: oklch(0.74 0.05 140);
+  --accent: oklch(0.68 0.13 110);
+  --accent-foreground: oklch(0.15 0.03 160);
+  --border: oklch(0.45 0.07 150 / 45%);
+  --input: oklch(0.45 0.07 150 / 55%);
+  --gold: oklch(0.85 0.11 85);
+  --rose: oklch(0.84 0.09 140);
+  --wood: oklch(0.36 0.05 75);
+  --wood-dark: oklch(0.24 0.045 90);
+  --tarot-from: oklch(0.23 0.05 158);
+  --tarot-to: oklch(0.16 0.035 170);
+  --night-1: oklch(0.32 0.09 150 / 60%);
+  --night-2: oklch(0.28 0.07 110 / 45%);
+  --star: oklch(0.92 0.08 120);
+  --chart-1: #2f9e63;
+  --chart-2: #7f6be0;
+  --chart-3: #b8862a;
+}
+[data-theme="moonlit"] {
+  color-scheme: dark;
+  --background: oklch(0.14 0.035 265);
+  --foreground: oklch(0.95 0.015 260);
+  --card: oklch(0.19 0.045 265);
+  --popover: oklch(0.18 0.045 265);
+  --primary: oklch(0.8 0.09 255);
+  --primary-foreground: oklch(0.16 0.04 265);
+  --secondary: oklch(0.26 0.05 265);
+  --secondary-foreground: oklch(0.93 0.02 260);
+  --muted: oklch(0.23 0.045 265);
+  --muted-foreground: oklch(0.74 0.04 260);
+  --accent: oklch(0.68 0.13 295);
+  --accent-foreground: oklch(0.97 0.01 280);
+  --border: oklch(0.48 0.07 265 / 45%);
+  --input: oklch(0.48 0.07 265 / 55%);
+  --gold: oklch(0.9 0.02 255);
+  --rose: oklch(0.84 0.07 290);
+  --wood: oklch(0.3 0.03 260);
+  --wood-dark: oklch(0.21 0.03 260);
+  --tarot-from: oklch(0.22 0.05 268);
+  --tarot-to: oklch(0.15 0.04 280);
+  --night-1: oklch(0.32 0.1 265 / 65%);
+  --night-2: oklch(0.26 0.1 295 / 45%);
+  --star: oklch(0.97 0.01 260);
+  --chart-1: #5a8ee6;
+  --chart-2: #d0679c;
+  --chart-3: #a8892a;
+}
+[data-theme="cafe"] {
+  color-scheme: dark;
+  --background: oklch(0.18 0.025 55);
+  --foreground: oklch(0.95 0.02 80);
+  --card: oklch(0.23 0.035 55);
+  --popover: oklch(0.22 0.035 55);
+  --primary: oklch(0.76 0.12 65);
+  --primary-foreground: oklch(0.18 0.03 55);
+  --secondary: oklch(0.29 0.04 55);
+  --secondary-foreground: oklch(0.93 0.02 80);
+  --muted: oklch(0.26 0.03 55);
+  --muted-foreground: oklch(0.76 0.04 70);
+  --accent: oklch(0.62 0.1 35);
+  --accent-foreground: oklch(0.96 0.02 80);
+  --border: oklch(0.5 0.06 60 / 45%);
+  --input: oklch(0.5 0.06 60 / 55%);
+  --gold: oklch(0.87 0.08 88);
+  --rose: oklch(0.82 0.07 45);
+  --wood: oklch(0.38 0.06 50);
+  --wood-dark: oklch(0.27 0.05 45);
+  --tarot-from: oklch(0.26 0.04 58);
+  --tarot-to: oklch(0.19 0.03 45);
+  --night-1: oklch(0.34 0.07 60 / 55%);
+  --night-2: oklch(0.28 0.06 30 / 45%);
+  --star: oklch(0.92 0.06 85);
+  --chart-1: #bf7f36;
+  --chart-2: #6a86d8;
+  --chart-3: #3f9c74;
+}
+
+:root {
+  --radius: 0.875rem;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --destructive: oklch(0.62 0.2 22);
+  --destructive-foreground: oklch(0.98 0.01 20);
+  --ring: var(--primary);
+  --chart-4: oklch(0.7 0.13 260);
+  --chart-5: var(--rose);
+  --gradient-magic: linear-gradient(135deg, var(--primary), var(--accent));
+  --gradient-night:
+    radial-gradient(ellipse at 50% -10%, var(--night-1), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, var(--night-2), transparent 55%), var(--background);
+  --glow-pink: 0 0 24px color-mix(in oklch, var(--primary) 45%, transparent);
+  --glow-soft: 0 10px 40px -12px color-mix(in oklch, var(--primary) 50%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--gradient-night);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+@utility font-serif {
+  font-family: var(--font-serif);
+}
+@utility bg-magic {
+  background-image: var(--gradient-magic);
+}
+@utility text-magic {
+  background-image: var(--gradient-magic);
+  background-clip: text;
+  color: transparent;
+}
+@utility glow {
+  box-shadow: var(--glow-pink);
+}
+@utility glow-soft {
+  box-shadow: var(--glow-soft);
+}
+@utility text-glow {
+  text-shadow: 0 0 18px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+@utility pt-safe {
+  padding-top: calc(env(safe-area-inset-top) + 1.25rem);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility tarot {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--tarot-from), var(--tarot-to));
+  border: 1px solid color-mix(in oklch, var(--gold) 35%, transparent);
+  box-shadow:
+    inset 0 0 0 4px var(--background),
+    inset 0 0 0 5px color-mix(in oklch, var(--primary) 30%, transparent),
+    var(--glow-soft);
+}
+@utility glass {
+  background: color-mix(in oklch, var(--card) 72%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+}
+@utility shelf-plank {
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--wood), var(--wood-dark));
+  box-shadow:
+    0 6px 18px oklch(0 0 0 / 55%),
+    0 -1px 0 oklch(0.85 0.11 80 / 25%) inset,
+    0 -8px 30px -6px color-mix(in oklch, var(--accent) 35%, transparent);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.08) rotate(2deg);
+    filter: brightness(1.25);
+  }
+}
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) rotateX(30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0);
+  }
+}
+
+@utility animate-twinkle {
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@utility animate-flicker {
+  animation: flicker 1.6s ease-in-out infinite;
+}
+@utility animate-float-up {
+  animation: float-up 2.4s ease-out forwards;
+}
+@utility animate-reveal {
+  animation: reveal 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@utility shimmer {
+  background-image: linear-gradient(
+    110deg,
+    transparent 30%,
+    oklch(1 0 0 / 14%) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Bookcase: real wood grain, lit from above, books casting shadows ---------- */
+:root {
+  --grain-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.42' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42 0.006' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@utility grain {
+  background-image: var(--grain-fine);
+}
+@utility bookcase {
+  background:
+    var(--grain-v),
+    linear-gradient(
+      90deg,
+      oklch(0 0 0 / 35%) 0,
+      transparent 5%,
+      oklch(1 0 0 / 7%) 50%,
+      transparent 95%,
+      oklch(0 0 0 / 35%) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--wood) 78%, white),
+      var(--wood) 30%,
+      var(--wood-dark)
+    );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 22%),
+    inset 0 0 0 1px oklch(0 0 0 / 45%),
+    0 24px 46px -16px oklch(0 0 0 / 80%),
+    0 2px 0 oklch(0 0 0 / 60%);
+}
+@utility shelf-bay {
+  background:
+    linear-gradient(
+      180deg,
+      oklch(0 0 0 / 78%) 0,
+      oklch(0 0 0 / 30%) 20%,
+      oklch(0 0 0 / 12%) 60%,
+      oklch(0 0 0 / 42%) 100%
+    ),
+    linear-gradient(
+      90deg,
+      oklch(0 0 0 / 60%) 0,
+      transparent 9%,
+      transparent 91%,
+      oklch(0 0 0 / 60%) 100%
+    ),
+    var(--grain-v),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 58px,
+      oklch(0 0 0 / 38%) 58px 59px,
+      oklch(1 0 0 / 5%) 59px 60px
+    ),
+    color-mix(in oklch, var(--wood-dark) 86%, black);
+}
+@utility shelf-board {
+  background:
+    linear-gradient(
+      180deg,
+      oklch(1 0 0 / 30%) 0 1px,
+      transparent 1px 6px,
+      oklch(0 0 0 / 30%) 6px 7px,
+      transparent 7px
+    ),
+    var(--grain-h),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--wood) 70%, white) 0 6px,
+      var(--wood) 6px 11px,
+      var(--wood-dark) 11px
+    );
+  box-shadow:
+    0 5px 9px oklch(0 0 0 / 65%),
+    0 -1px 0 oklch(0 0 0 / 35%);
+}
+/* contact shadow on the board + soft shadow thrown onto the back panel */
+@utility book-shadow {
+  filter: drop-shadow(0 1px 0.5px oklch(0 0 0 / 70%)) drop-shadow(3px -1px 4px oklch(0 0 0 / 45%));
+}
+@utility plate {
+  color: #3a2a10;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 55%),
+    0 1px 3px oklch(0 0 0 / 50%);
+}
+@utility plate-brass {
+  background: linear-gradient(180deg, #f0d99a, #c9a455 55%, #a8843a);
+}
+@utility plate-silver {
+  color: #23262c;
+  background: linear-gradient(180deg, #f4f6f9, #b9c0ca 55%, #8f97a3);
+}
+@utility plate-rose {
+  color: #4a1f2a;
+  background: linear-gradient(180deg, #ffd9d6, #e3a29c 55%, #c07f7c);
+}
+@utility plate-carved {
+  color: color-mix(in oklch, var(--wood-dark) 55%, black);
+  text-shadow:
+    0 1px 0 oklch(1 0 0 / 22%),
+    0 -1px 0 oklch(0 0 0 / 55%);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklch, var(--card) 58%, transparent);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid oklch(1 0 0 / 12%);
+  box-shadow:
+    0 10px 30px -8px oklch(0 0 0 / 60%),
+    inset 0 1px 0 oklch(1 0 0 / 10%);
+}
+/* Lamp-lit wall of shelves, edge to edge */
+@utility bookwall {
+  background:
+    radial-gradient(ellipse 85% 45% at 50% 8%, oklch(0.92 0.09 75 / 32%), transparent 70%),
+    radial-gradient(ellipse 140% 90% at 50% 40%, transparent 55%, oklch(0 0 0 / 55%) 100%),
+    var(--grain-v),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--wood) 92%, white),
+      var(--wood) 35%,
+      var(--wood-dark)
+    );
+}
+@utility lamp-glow {
+  background: radial-gradient(
+    ellipse 70% 40% at 50% 0%,
+    oklch(0.95 0.08 80 / 22%),
+    transparent 75%
+  );
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-0.6deg);
+  }
+  50% {
+    transform: rotate(0.6deg);
+  }
+}
+
+/* Living light for candles, lanterns and the moon lamp */
+@keyframes flame-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.06) translate(1px, -1px);
+  }
+  37% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+  55% {
+    opacity: 0.95;
+    transform: scale(1.03) translate(-1px, 0);
+  }
+  72% {
+    opacity: 0.82;
+    transform: scale(0.99);
+  }
+  86% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes flame-core {
+  from {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes breathe-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Shelf on touch screens: no link previews, text selection or tap flash while pressing books */
+.shelf-touch,
+.shelf-touch * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-touch a,
+.shelf-touch img {
+  -webkit-user-drag: none;
+}
+
+/* iPhone: no zoom-in when focusing a field, no bounce revealing the page edge, no grey tap flash */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+html,
+body {
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Notifications: the X sits on the right and is big enough to tap */
+[data-sonner-toast] [data-close-button] {
+  left: auto !important;
+  right: 0 !important;
+  transform: translate(30%, -30%) !important;
+  width: 26px !important;
+  height: 26px !important;
+  background: var(--popover) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+[data-sonner-toaster] [data-sonner-toast] {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35) !important;
+}
+
+/* A cheap shadow for every book on the shelf (a filter per book is far slower on phones) */
+@utility spine-shadow {
+  box-shadow:
+    3px -1px 4px oklch(0 0 0 / 40%),
+    0 1px 0.5px oklch(0 0 0 / 65%);
+}
+
+/* Tab bar: slides off the bottom of a phone screen when scrolled to the very end */
+.tab-bar {
+  transition:
+    transform 0.28s ease,
+    opacity 0.2s ease;
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .tab-bar[data-hidden="true"] {
+    transform: translateY(calc(100% + 2rem));
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* lighter than glass-strong: a big blur behind a bar that sits over scrolling content is costly on phones */
+@utility glass-nav {
+  background: color-mix(in oklch, var(--card) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid oklch(1 0 0 / 12%);
+  box-shadow:
+    0 10px 30px -8px oklch(0 0 0 / 60%),
+    inset 0 1px 0 oklch(1 0 0 / 10%);
+}
+/* Fades out softly below the notch so books and text never show sharply under the clock */
+.top-blur {
+  height: calc(env(safe-area-inset-top) + 14px);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--background) 82%, transparent),
+    transparent
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
