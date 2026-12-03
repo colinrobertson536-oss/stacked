@@ -79,16 +79,17 @@ Stacked is a local-first reading tracker. There are no accounts, so no sign-in i
 
 To test: tap + on the Shelf tab and search for a book (for example "Piranesi") and add it. Profile has the daily reading reminder (notification permission is requested only when it's switched on). Scan barcode and the quote-photo button use the camera, requested only when tapped. Importing a Goodreads shelf needs a public Goodreads profile; a CSV export can be used instead.
 
-## Screenshots still to make
+## Screenshots (captured)
 
-Required size: 6.9-inch iPhone (1320 x 2868). 3 to 10 images. Suggested order:
-1. Shelf with spines (hero)
-2. Add a book / search results
-3. Book detail with progress and notes
-4. Stats
-5. Quotes
-6. Themes and reminder (Profile)
-Needs a simulator with a 6.9-inch screen (iPhone 17 Pro Max); the one installed is 6.3-inch.
+Six 6.9-inch iPhone screenshots (1320 x 2868, iPhone 17 Pro Max simulator, 9:41 status bar) are in `store/screenshots/`:
+1. `01-shelf.png`: shelf with spines (hero)
+2. `02-add.png`: add a book, search results
+3. `03-book.png`: book detail with rating, progress and dates
+4. `04-stats.png`: stats and yearly goal
+5. `05-discover.png`: Discover, "Because you loved Dune"
+6. `06-profile.png`: themes, accent colors and daily reminder
+
+Known gaps: the shelf is sparse (6 books); there is no quotes screenshot. Both can be redone with more data.
 
 ## Things to check before submitting
 
