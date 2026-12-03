@@ -307,19 +307,21 @@ function BookEditor({ book }: { book: Book }) {
           />
         ) : null}
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-          <label>
+          <label className="min-w-0">
             Started
             <Input
               type="date"
               value={d.date_started ?? ""}
+              className="block h-10 w-full min-w-0 appearance-none"
               onChange={(e) => set("date_started", e.target.value || null)}
             />
           </label>
-          <label>
+          <label className="min-w-0">
             Finished
             <Input
               type="date"
               value={d.date_finished ?? ""}
+              className="block h-10 w-full min-w-0 appearance-none"
               onChange={(e) => set("date_finished", e.target.value || null)}
             />
           </label>
