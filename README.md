@@ -22,7 +22,21 @@ A private reading tracker that runs on your own computer. No account, no server,
 - Import from Goodreads, StoryGraph or Letterboxd (CSV), plus optional Goodreads sync
 - Themes and accent colors; save and restore your whole library as one file
 
-## Run it
+## Download
+
+Get the installer for your computer from [Releases](https://github.com/colinrobertson536-oss/stacked/releases):
+
+- **Mac:** `Stacked-…-mac-arm64.dmg` (Apple silicon) or `…-mac-x64.dmg` (Intel). Open it and drag Stacked to Applications.
+- **Windows:** `Stacked-…-win-x64.exe`, then follow the installer.
+
+The installers aren't code-signed yet, so the first launch shows a warning:
+
+- **Mac:** if it says the app can't be opened, go to System Settings → Privacy & Security and click **Open Anyway**.
+- **Windows:** on the blue SmartScreen box, click **More info → Run anyway**.
+
+The desktop app keeps your library in its own storage on your computer. Use **Profile → Save backup** to move it between the app and the browser version, or to another computer.
+
+## Run from source
 
 Requires [Bun](https://bun.sh) (or Node 20+ with npm).
 
@@ -51,9 +65,9 @@ Book search and covers come from [Open Library](https://openlibrary.org). Film a
 
 ## Development
 
-`bun run test` · `bun run lint` · `bun run build`
+`bun run test` · `bun run lint` · `bun run build` · `bun run desktop:dev` (desktop window) · `bun run desktop:build` (installer for this computer, in `release/`)
 
-Stack: TanStack Start + React 19, Tailwind v4, shadcn/ui, Vite. The data layer is in `src/lib/db/` (a small IndexedDB-backed store); screens read and write through it.
+Stack: TanStack Start + React 19, Tailwind v4, shadcn/ui, Vite. The desktop app is Electron (`electron/main.cjs`) running the same local server on `127.0.0.1:47821`. Pushing a `v*` tag builds Mac and Windows installers and attaches them to a GitHub release (`.github/workflows/desktop.yml`). The data layer is in `src/lib/db/` (a small IndexedDB-backed store); screens read and write through it.
 
 ## License
 
