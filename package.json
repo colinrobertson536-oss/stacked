@@ -103,7 +103,7 @@
     "vite": "8.1.7",
     "vitest": "^4.1.12"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A private, local-first reading tracker with realistic bookshelves.",
   "license": "MIT",
   "keywords": [

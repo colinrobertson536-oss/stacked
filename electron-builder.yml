@@ -13,6 +13,9 @@ files:
 asar: false
 mac:
   category: public.app-category.productivity
+  # Ad-hoc signature: without a paid Apple certificate this keeps macOS from calling the app "damaged".
+  identity: "-"
+  hardenedRuntime: false
   target:
     - dmg
     - zip

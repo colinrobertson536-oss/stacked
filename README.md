@@ -31,7 +31,7 @@ Get the installer for your computer from [Releases](https://github.com/colinrobe
 
 The installers aren't code-signed yet, so the first launch shows a warning:
 
-- **Mac:** if it says the app can't be opened, go to System Settings → Privacy & Security and click **Open Anyway**.
+- **Mac:** if it says the app can't be opened because Apple can't verify it, go to System Settings → Privacy & Security and click **Open Anyway**. If it says the app is "damaged" (the v0.1.0 download), open Terminal and run `xattr -cr /Applications/Stacked.app`, or download the latest release.
 - **Windows:** on the blue SmartScreen box, click **More info → Run anyway**.
 
 The desktop app keeps your library in its own storage on your computer. Use **Profile → Save backup** to move it between the app and the browser version, or to another computer.
