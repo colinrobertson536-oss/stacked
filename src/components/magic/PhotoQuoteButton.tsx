@@ -25,7 +25,7 @@ export function PhotoQuoteButton({ onText }: { onText: (text: string) => void })
       else alert("Couldn't make out any words. Try a brighter, flatter photo.");
     } catch {
       alert(
-        "Couldn't read that photo. Check your connection the first time; the reading spell downloads once.",
+        "Couldn't read that photo. Check your connection the first time; the text reader downloads once.",
       );
     } finally {
       setProgress(null);

@@ -138,7 +138,7 @@ function BookEditor({ book }: { book: Book }) {
       await invalidate("books", "sessions");
       checkStreak();
     } else await invalidate("books");
-    toast.success("Saved to your grimoire ✦");
+    toast.success("Saved ✦");
     if (d.status === "read" && book.status !== "read") bookFinished(d.title);
     localStorage.setItem("grimoire-library", "books");
     navigate({ to: "/shelf" });
@@ -546,7 +546,7 @@ function BookEditor({ book }: { book: Book }) {
           rows={5}
           value={d.review ?? ""}
           onChange={(e) => set("review", e.target.value)}
-          placeholder="Whisper your thoughts into the grimoire…"
+          placeholder="Write your thoughts about this book…"
           className="font-serif text-base"
         />
       </Section>

@@ -8,13 +8,13 @@ export const Route = createFileRoute("/_authenticated/shelf")({
       {
         name: "description",
         content:
-          "Your enchanted bookshelf, with personal book arrangements, shelves, and decorations.",
+          "Your bookshelf, with personal book arrangements, shelves, and decorations.",
       },
       { property: "og:title", content: "Shelf · Stacked" },
       {
         property: "og:description",
         content:
-          "Your enchanted bookshelf, with personal book arrangements, shelves, and decorations.",
+          "Your bookshelf, with personal book arrangements, shelves, and decorations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

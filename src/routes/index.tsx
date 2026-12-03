@@ -9,11 +9,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Stacked" },
-      { name: "description", content: "A private reading grimoire that lives on your computer." },
+      { name: "description", content: "A private reading tracker that lives on your device." },
       { property: "og:title", content: "Stacked" },
       {
         property: "og:description",
-        content: "A private reading grimoire that lives on your computer.",
+        content: "A private reading tracker that lives on your device.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

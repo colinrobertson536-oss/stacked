@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 export const THEMES = [
   {
     key: "grimoire",
-    name: "Midnight Grimoire",
+    name: "Midnight Library",
     blurb: "Pink starlight & dark magic",
     swatch: ["#1d0f20", "#ff5fa8", "#9b5ad9"],
     dark: true,
@@ -19,7 +19,7 @@ export const THEMES = [
   },
   {
     key: "forest",
-    name: "Enchanted Forest",
+    name: "Forest Study",
     blurb: "Moss, fireflies & old oak",
     swatch: ["#0f2219", "#4cc983", "#a9b84a"],
     dark: true,

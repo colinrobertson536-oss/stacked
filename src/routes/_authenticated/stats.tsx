@@ -13,7 +13,7 @@ import { availableYears, computeStats, type Count } from "@/lib/stats";
 import { localDateStr } from "@/lib/dates";
 
 export const Route = createFileRoute("/_authenticated/stats")({
-  head: () => ({ meta: [{ title: "Grimoire Stats · Stacked" }] }),
+  head: () => ({ meta: [{ title: "Reading Stats · Stacked" }] }),
   component: StatsPage,
 });
 
@@ -46,7 +46,7 @@ function StatsPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Grimoire" subtitle="Your reading, divined" />
+      <PageHeader title="Stats" subtitle="Your reading, by the numbers" />
 
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {years.map((y) => (

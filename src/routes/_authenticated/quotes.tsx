@@ -135,7 +135,7 @@ function QuotesPage() {
       {list.length === 0 && (
         <p className="font-serif tarot p-5 text-center italic text-muted-foreground">
           {needle
-            ? "No quotes match that incantation."
+            ? "No quotes match that search."
             : "Save a favorite line from any book's page and it will glow here."}
         </p>
       )}

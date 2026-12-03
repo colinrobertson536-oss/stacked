@@ -74,7 +74,7 @@ export function computeAchievements({
   });
 
   return [
-    a("first", "✨", "First Spell", "Finish your first book", read.length, 1),
+    a("first", "✨", "First Book", "Finish your first book", read.length, 1),
     a("five", "🕯️", "Candle Keeper", "Finish 5 books", read.length, 5),
     a("ten", "🔮", "Crystal Gazer", "Finish 10 books", read.length, 10),
     a("twentyfive", "🌙", "Moon Reader", "Finish 25 books", read.length, 25),
@@ -104,7 +104,7 @@ export function computeAchievements({
     a("night", "🦉", "Night Owl", "Read after 11pm, 5 times", nightOwl, 5),
     a("early", "🌅", "Dawn Reader", "Read before 8am, 5 times", earlyBird, 5),
     a("reread", "🔁", "Old Friends", "Re-read a beloved book", rereads, 1),
-    a("audio", "🎧", "Spellbound Listener", "Finish 3 audiobooks", audio, 3),
+    a("audio", "🎧", "Avid Listener", "Finish 3 audiobooks", audio, 3),
     a("dnf", "🚪", "Life's Too Short", "Set a book aside (it's allowed!)", dnf, 1),
     a("critic", "🪶", "Quill & Ink", "Write 5 reviews", reviews, 5),
     a("decor", "🪴", "Cozy Curator", "Place 6 shelf decorations", decorations.length, 6),

@@ -42,7 +42,7 @@ export type LoveNotes = {
 };
 
 export const DEFAULT_LOVE_NOTES: LoveNotes = {
-  finish: "Another spell mastered ✨",
+  finish: "Another book finished ✨",
   streak3: "Three nights of magic in a row. The candles are proud of you 🕯️",
   streak7: "A whole week of reading! The moon has noticed 🌙",
   streak30: "Thirty days. You are officially a sorcerer of stories 🔮",

@@ -106,7 +106,7 @@ export function AddBookDialog({
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="tarot max-h-[85dvh] grid-cols-[minmax(0,1fr)] overflow-x-hidden overflow-y-auto border-0 sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-magic">Summon a book</DialogTitle>
+          <DialogTitle className="text-magic">Add a book</DialogTitle>
         </DialogHeader>
         <div className="flex flex-wrap gap-1.5">
           {STATUSES.map((s) => (

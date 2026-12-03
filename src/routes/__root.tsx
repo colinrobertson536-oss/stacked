@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Stacked" },
       {
         name: "description",
-        content: "A private, local reading grimoire: shelves, streaks, stats and quotes.",
+        content: "A private, local reading tracker: shelves, streaks, stats and quotes.",
       },
       { name: "theme-color", content: "#1a0e1c" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Stacked" },
       {
         property: "og:description",
-        content: "A private, local reading grimoire: shelves, streaks, stats and quotes.",
+        content: "A private, local reading tracker: shelves, streaks, stats and quotes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

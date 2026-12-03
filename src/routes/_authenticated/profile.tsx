@@ -52,7 +52,7 @@ function ProfilePage() {
     try {
       await saveSettings({ yearly_goal: Math.max(1, goal), love_notes: notes });
       await invalidate("settings");
-      toast.success("Your enchantments are saved ✦");
+      toast.success("Your settings are saved ✦");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Couldn't save");
     }

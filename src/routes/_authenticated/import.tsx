@@ -48,7 +48,7 @@ function ImportPage() {
   async function runImport() {
     if (!parsed) return;
     const total = parsed.books.length;
-    setProgress({ done: 0, total, label: "Summoning your books" });
+    setProgress({ done: 0, total, label: "Importing your books" });
     try {
       if (parsed.customShelves.length) {
         const { error } = await db.from("custom_shelves").upsert(
@@ -66,13 +66,13 @@ function ImportPage() {
           .upsert(withId.slice(i, i + BATCH), { onConflict: "user_id,goodreads_id" });
         if (error) throw error;
         done += Math.min(BATCH, withId.length - i);
-        setProgress({ done, total, label: "Summoning your books" });
+        setProgress({ done, total, label: "Importing your books" });
       }
       for (let i = 0; i < withoutId.length; i += BATCH) {
         const { error } = await db.from("books").insert(withoutId.slice(i, i + BATCH));
         if (error) throw error;
         done += Math.min(BATCH, withoutId.length - i);
-        setProgress({ done, total, label: "Summoning your books" });
+        setProgress({ done, total, label: "Importing your books" });
       }
       await invalidate("books", "custom_shelves");
       setFinished(total);
