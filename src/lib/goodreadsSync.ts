@@ -5,7 +5,7 @@ import { db } from "@/lib/db/client";
 import {
   FEED_SHELVES,
   PER_PAGE,
-  fetchGoodreadsShelf,
+  readGoodreadsShelf,
   type FeedBook,
   type FeedShelf,
 } from "@/lib/goodreadsFeed";
@@ -51,7 +51,7 @@ const matchKey = (title: string, author: string) =>
 async function readShelf(userId: string, shelf: FeedShelf): Promise<FeedBook[]> {
   const out: FeedBook[] = [];
   for (let page = 1; page <= 30; page++) {
-    const books = await fetchGoodreadsShelf({ data: { userId, shelf, page } });
+    const books = await readGoodreadsShelf(userId, shelf, page);
     out.push(...books);
     if (books.length < PER_PAGE) break;
   }

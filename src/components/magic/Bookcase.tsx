@@ -34,6 +34,7 @@ import { useSpinePhotoUrl } from "@/lib/spinePhoto";
 import { cn } from "@/lib/utils";
 import { fitRow } from "@/lib/shelfFit";
 import { mediaKind } from "@/lib/media";
+import { haptic } from "@/lib/native";
 import { readTraits } from "@/lib/tags";
 import { ShelfGarland, useThemeKey } from "@/components/magic/ShelfGarland";
 
@@ -1821,6 +1822,7 @@ export function Bookcase({
         justDragged.current = true;
         setTimeout(() => (justDragged.current = false), 50);
       }
+      if (s?.armed && s.dragged) haptic("light");
       setDrag(null);
       setTarget(null);
     };
@@ -2067,6 +2069,7 @@ export function Bookcase({
                                 // held still long enough: the book lifts and follows the finger
                                 st.armed = true;
                                 navigator.vibrate?.(10);
+                                haptic("medium");
                                 setDrag({ key: st.key, x: st.x, y: st.y });
                                 setTarget(findTarget(st.x, st.y, st.key));
                               }, 260);

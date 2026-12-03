@@ -1,7 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { isNative } from "@/lib/native";
 import { Starfield } from "@/components/magic/Starfield";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    if (isNative()) throw redirect({ to: "/shelf" });
+  },
   head: () => ({
     meta: [
       { title: "Stacked" },

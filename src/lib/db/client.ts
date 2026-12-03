@@ -93,6 +93,8 @@ const hasIdb = () => typeof indexedDB !== "undefined";
 function load(): Promise<void> {
   loaded ??= (async () => {
     if (!hasIdb()) return;
+    // Ask the browser not to clear this library when the device runs low on space.
+    void navigator.storage?.persist?.().catch(() => {});
     const dump = await get<Dump>(STORE_KEY).catch(() => undefined);
     if (dump?.tables) data = { ...empty(), ...dump.tables };
   })();

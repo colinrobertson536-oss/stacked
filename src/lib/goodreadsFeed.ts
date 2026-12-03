@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { isNative } from "@/lib/native";
 
 /**
  * Goodreads has no API any more, but every public profile has an RSS feed per shelf.
@@ -94,18 +95,30 @@ export const fetchGoodreadsShelf = createServerFn({ method: "GET" })
     return { userId: d.userId, shelf: d.shelf, page };
   })
   .handler(async ({ data }) => {
-    const url = `https://www.goodreads.com/review/list_rss/${data.userId}?shelf=${data.shelf}&per_page=${PER_PAGE}&page=${data.page}`;
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; reading-tracker)",
-        Accept: "application/rss+xml, application/xml",
-      },
-    });
-    const text = await res.text();
-    if (!res.ok || !text.includes("<rss")) {
-      throw new Error(
-        "Goodreads won't share these shelves yet. In Goodreads, go to Settings → Privacy → Who can view my profile, choose Anyone, then try again. (If that's already set, check the profile link.)",
-      );
-    }
-    return parseFeed(text);
+    return loadFeed(data.userId, data.shelf, data.page);
   });
+
+const PRIVATE_MESSAGE =
+  "Goodreads won't share these shelves yet. In Goodreads, go to Settings → Privacy → Who can view my profile, choose Anyone, then try again. (If that's already set, check the profile link.)";
+
+/** Download one page of a shelf's feed and read the books out of it. */
+async function loadFeed(userId: string, shelf: FeedShelf, page: number): Promise<FeedBook[]> {
+  const url = `https://www.goodreads.com/review/list_rss/${userId}?shelf=${shelf}&per_page=${PER_PAGE}&page=${page}`;
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (compatible; reading-tracker)",
+      Accept: "application/rss+xml, application/xml",
+    },
+  });
+  const text = await res.text();
+  if (!res.ok || !text.includes("<rss")) throw new Error(PRIVATE_MESSAGE);
+  return parseFeed(text);
+}
+
+/**
+ * Read a shelf page. The web and desktop versions ask their own server (browsers can't read
+ * Goodreads directly); the iPhone app has no server, and its network calls aren't limited that way.
+ */
+export function readGoodreadsShelf(userId: string, shelf: FeedShelf, page: number): Promise<FeedBook[]> {
+  return isNative() ? loadFeed(userId, shelf, page) : fetchGoodreadsShelf({ data: { userId, shelf, page } });
+}

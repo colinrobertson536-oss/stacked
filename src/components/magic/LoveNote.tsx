@@ -1,3 +1,4 @@
+import { haptic } from "@/lib/native";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -8,7 +9,10 @@ export const useLoveNote = () => useContext(LoveNoteContext);
 export function LoveNoteProvider({ children }: { children: ReactNode }) {
   const [note, setNote] = useState<{ message: string; title: string } | null>(null);
   const reveal = useCallback(
-    (message: string, title = "A note for you") => setNote({ message, title }),
+    (message: string, title = "A note for you") => {
+      haptic("success");
+      setNote({ message, title });
+    },
     [],
   );
   return (
