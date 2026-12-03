@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#3a1559"/><stop offset="1" stop-color="#12081a"/></radialGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc2"/><stop offset="1" stop-color="#e0529b"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a65bd6"/><stop offset="1" stop-color="#7a35b0"/></linearGradient>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb4d6"/><stop offset="1" stop-color="#f27ab4"/></linearGradient>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#ecd9bd"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- moon -->
+  <path d="M548 160a100 100 0 1 0 0 190a82 82 0 1 1 0-190z" fill="#ffd98a" opacity=".5" filter="url(#glow)"/>
+  <path d="M548 160a100 100 0 1 0 0 190a82 82 0 1 1 0-190z" fill="#ffd98a"/>
+  <g fill="#ffe9b8"><path d="M330 215l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path d="M700 300l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M262 330l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
+  <!-- shadow -->
+  <ellipse cx="512" cy="860" rx="300" ry="26" fill="#000" opacity=".35"/>
+  <!-- bottom book (purple, wide) -->
+  <rect x="190" y="680" width="644" height="160" rx="22" fill="url(#b2)"/>
+  <rect x="236" y="696" width="590" height="128" rx="10" fill="url(#pg)"/>
+  <rect x="190" y="680" width="70" height="160" rx="22" fill="#6a2a9c"/>
+  <rect x="222" y="702" width="10" height="116" fill="#ffd98a" opacity=".9"/>
+  <!-- middle book (pink) -->
+  <rect x="236" y="540" width="580" height="146" rx="22" fill="url(#b1)"/>
+  <rect x="800" y="556" width="0" height="0"/>
+  <rect x="280" y="556" width="528" height="114" rx="10" fill="url(#pg)" transform="translate(0 0)"/>
+  <rect x="236" y="540" width="64" height="146" rx="22" fill="#cf4388"/>
+  <rect x="266" y="560" width="10" height="106" fill="#ffd98a" opacity=".9"/>
+  <!-- top book (light pink, offset) -->
+  <rect x="270" y="410" width="510" height="136" rx="22" fill="url(#b3)"/>
+  <rect x="312" y="426" width="458" height="104" rx="10" fill="url(#pg)"/>
+  <rect x="270" y="410" width="60" height="136" rx="22" fill="#ea6aa8"/>
+  <rect x="298" y="428" width="9" height="100" fill="#ffd98a" opacity=".9"/>
+</svg>
